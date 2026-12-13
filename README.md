@@ -71,9 +71,9 @@ Current results with the offline policy:
 | --- | --- | --- |
 | recall@3 | 0.80 | ≥ 0.70 |
 | answer accuracy | 0.70 | ≥ 0.70 |
-| intent accuracy (held-out) | 0.33 | not gated yet |
+| intent accuracy (held-out) | 0.50 | not gated yet |
 
-The intent number is low because the dataset has about 30 examples across 8 labels, so the held-out split has only a few items. Adding labelled examples is the most useful next step for that model. The eval script does not gate on it yet.
+The intent number is modest because the dataset has 57 examples across 5 labels, so the held-out split has only about a dozen items. Each example moves the score noticeably. Adding labelled examples is the most useful next step for that model. The eval script does not gate on it yet.
 
 ## Design decisions
 
