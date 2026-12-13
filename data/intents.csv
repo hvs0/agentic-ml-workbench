@@ -5,27 +5,53 @@ how do I check that the service is healthy,deployment
 can I run it in a docker container,deployment
 how do I roll out a new version,deployment
 how many replicas should I run,deployment
-how do I make a search query,retrieval
+how do I build the docker image,deployment
+where do I set the port for the api server,deployment
+does the container need a non root user,deployment
+how do I restart the service after a config change,deployment
+what health endpoint should the load balancer probe,deployment
+how do I scale the service horizontally,deployment
+is there a rollback procedure for a bad release,deployment
+how do I push the image to a registry,deployment
+which environment variables does the service read,deployment
+how do I search the documents for a keyword,retrieval
 what does recall at k measure,retrieval
 how are documents split into chunks,retrieval
-which embedder should I use,retrieval
-how is similarity computed between vectors,retrieval
-how large can the vector index grow,retrieval
+which embedder should I use for semantic search,retrieval
+how is similarity computed between two vectors,retrieval
+how large can the vector index grow before it is slow,retrieval
+why do the search results rank the wrong document first,retrieval
+can I replace the hashing embedder with a neural model,retrieval
+how many chunks are returned by a query,retrieval
+what is the maximum length of a chunk,retrieval
+does the index persist between restarts,retrieval
 how does the agent decide which tool to call,agents
 what happens when the agent hits the step limit,agents
-is the calculator safe to use,agents
-how is every tool call recorded,agents
+is the calculator safe to use with user input,agents
+how is every tool call recorded for audit,agents
 can I add a new tool to the agent,agents
+how do I stop the agent from looping forever,agents
+what does the agent do when a tool name is wrong,agents
+can the agent use a real language model instead of rules,agents
+how do I write a tool description the policy understands,agents
 how do I train the intent classifier,ml
 where are experiment results saved,ml
-how is the model artifact stored,ml
-what is the accuracy of the classifier,ml
+how is the model artifact stored on disk,ml
+what is the accuracy of the intent classifier,ml
 how do I compare two training runs,ml
-should I check recall before shipping a model,ml
+should I check recall before shipping a new model,ml
+why is the held out accuracy so low,ml
+how do I add more labelled examples to the dataset,ml
+what features does the classifier use,ml
+how do I reproduce a training run exactly,ml
 what is the weather like today,smalltalk
 tell me a joke,smalltalk
-hello how are you,smalltalk
-thanks that was helpful,smalltalk
-good morning,smalltalk
+hello how are you doing,smalltalk
+thanks that was really helpful,smalltalk
+good morning to you,smalltalk
 what is your favourite colour,smalltalk
 see you later,smalltalk
+nice to meet you,smalltalk
+have a great day,smalltalk
+how was your weekend,smalltalk
+do you like music,smalltalk
