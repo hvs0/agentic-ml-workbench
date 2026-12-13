@@ -1,0 +1,10 @@
+{"question": "How do I start the container?", "expected_doc": "deployment", "answer_contains": "docker run"}
+{"question": "What does recall at k measure?", "expected_doc": "retrieval", "answer_contains": "recall at k"}
+{"question": "How does the calculator stay safe?", "expected_doc": "agents", "answer_contains": "eval"}
+{"question": "How are documents split into chunks?", "expected_doc": "retrieval", "answer_contains": "paragraph"}
+{"question": "Where are experiment results saved?", "expected_doc": "ml-engineering", "answer_contains": "artifacts/runs"}
+{"question": "What happens when the agent hits the step limit?", "expected_doc": "agents", "answer_contains": "step limit"}
+{"question": "How do I check that the service is healthy?", "expected_doc": "deployment", "answer_contains": "/api/health"}
+{"question": "How is similarity computed between vectors?", "expected_doc": "retrieval", "answer_contains": "cosine"}
+{"question": "What is 12 * (3 + 4)", "expected_doc": "calculate", "answer_contains": "84"}
+{"question": "What is 100 / 4", "expected_doc": "calculate", "answer_contains": "25"}

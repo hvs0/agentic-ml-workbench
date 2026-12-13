@@ -1,0 +1,31 @@
+text,label
+how do I deploy this service to production,deployment
+what is the command to start the container,deployment
+how do I check that the service is healthy,deployment
+can I run it in a docker container,deployment
+how do I roll out a new version,deployment
+how many replicas should I run,deployment
+how do I make a search query,retrieval
+what does recall at k measure,retrieval
+how are documents split into chunks,retrieval
+which embedder should I use,retrieval
+how is similarity computed between vectors,retrieval
+how large can the vector index grow,retrieval
+how does the agent decide which tool to call,agents
+what happens when the agent hits the step limit,agents
+is the calculator safe to use,agents
+how is every tool call recorded,agents
+can I add a new tool to the agent,agents
+how do I train the intent classifier,ml
+where are experiment results saved,ml
+how is the model artifact stored,ml
+what is the accuracy of the classifier,ml
+how do I compare two training runs,ml
+should I check recall before shipping a model,ml
+what is the weather like today,smalltalk
+tell me a joke,smalltalk
+hello how are you,smalltalk
+thanks that was helpful,smalltalk
+good morning,smalltalk
+what is your favourite colour,smalltalk
+see you later,smalltalk
