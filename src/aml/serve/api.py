@@ -1,9 +1,13 @@
-"""HTTP API. Loads the retrieval index and intent model at startup, building them from data if artifacts are missing."""
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
-from dataclasses import dataclass
+"""HTTP API. Services are built once on first use, from saved artifacts when present, otherwise from the bundled data.
 
-from fastapi import FastAPI, HTTPException
+Building is lazy rather than done in a lifespan hook, because serverless hosts do not
+reliably run lifespan events. Nothing is written to disk here, so the read-only
+filesystem of a serverless host is fine.
+"""
+from dataclasses import dataclass
+from functools import lru_cache
+
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from .. import config
@@ -11,7 +15,7 @@ from ..agent.policy import RulePolicy
 from ..agent.runner import Agent
 from ..agent.tools import build_tools
 from ..data.ingest import load_chunks
-from ..ml.intent import load_model, load_examples, predict, save_model, train
+from ..ml.intent import load_examples, load_model, predict, train
 from ..retrieval.embedder import HashingEmbedder
 from ..retrieval.index import VectorIndex
 
@@ -23,8 +27,9 @@ class Services:
     agent: Agent
 
 
-def build_services() -> Services:
-    """Load artifacts from disk when present, otherwise build them from the bundled data."""
+@lru_cache(maxsize=1)
+def get_services() -> Services:
+    """Build the services once per process. Artifacts are written by scripts/build_artifacts.py, not here."""
     embedder = HashingEmbedder()
     if config.INDEX_PATH.exists():
         index = VectorIndex.load(embedder, config.INDEX_PATH)
@@ -36,7 +41,6 @@ def build_services() -> Services:
     else:
         texts, labels = load_examples(config.INTENT_CSV)
         intent_model, _ = train(texts, labels)
-        save_model(intent_model, config.INTENT_MODEL_PATH)
 
     agent = Agent(RulePolicy(), build_tools(index, intent_model), max_steps=config.AGENT_MAX_STEPS)
     return Services(index=index, intent_model=intent_model, agent=agent)
@@ -61,13 +65,16 @@ class ClassifyResponse(BaseModel):
     probability: float
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    app.state.services = build_services()
-    yield
+app = FastAPI(
+    title="Agentic ML Workbench",
+    version="0.1.0",
+    description="Retrieval, intent classification and a tool-using agent. Try POST /api/ask.",
+)
 
 
-app = FastAPI(title="Agentic ML Workbench", version="0.1.0", lifespan=lifespan)
+@app.get("/", include_in_schema=False)
+def root() -> dict[str, str]:
+    return {"service": "agentic-ml-workbench", "docs": "/docs", "health": "/api/health"}
 
 
 @app.get("/api/health", tags=["ops"])
@@ -77,16 +84,12 @@ def health() -> dict[str, str]:
 
 @app.post("/api/ask", response_model=AskResponse, tags=["agent"])
 def ask(payload: AskRequest) -> AskResponse:
-    services: Services = app.state.services
-    result = services.agent.run(payload.question)
+    result = get_services().agent.run(payload.question)
     trace = [{"tool": o.tool, "args": o.args, "output": o.output} for o in result.trace]
     return AskResponse(answer=result.answer, stopped_reason=result.stopped_reason, trace=trace)
 
 
 @app.post("/api/classify", response_model=ClassifyResponse, tags=["ml"])
 def classify(payload: ClassifyRequest) -> ClassifyResponse:
-    services: Services = app.state.services
-    if services.intent_model is None:
-        raise HTTPException(503, "intent model unavailable")
-    label, probability = predict(services.intent_model, payload.text)
+    label, probability = predict(get_services().intent_model, payload.text)
     return ClassifyResponse(label=label, probability=probability)

@@ -5,3 +5,5 @@ __pycache__/
 artifacts/*
 !artifacts/.gitkeep
 .env
+
+.vercel

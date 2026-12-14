@@ -20,6 +20,14 @@ It runs fully offline by default. The agent's decisions come from a deterministi
 | API | `src/aml/serve/api.py` | `POST /api/ask`, `POST /api/classify`, `GET /api/health`. |
 | Delivery | `Dockerfile`, `.github/workflows/ci.yml` | Non-root container with a health check. CI runs tests, builds artifacts, runs the eval gate, and builds the image. |
 
+## Live demo
+
+- API docs (Swagger UI): https://agentic-ml-workbench.vercel.app/docs
+- Health: https://agentic-ml-workbench.vercel.app/api/health
+- Try it: `curl -s https://agentic-ml-workbench.vercel.app/api/ask -H 'content-type: application/json' -d '{"question": "What is 12 * (3 + 4)"}'`
+
+It runs as a serverless function on Vercel's free tier. Services are built on the first request, so that request is slower. Each function instance keeps its own copy, and nothing is written to disk.
+
 ## Quick start
 
 ```bash
